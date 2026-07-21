@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎁 Birthday Surprise 🎂</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff4b8b,#ff8fb1,#ffd1dc);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+#gift{
+    text-align:center;
+    cursor:pointer;
+}
+#gift h1{
+    color:white;
+    margin-top:20px;
+}
+#box{
+    font-size:120px;
+    animation:bounce 1s infinite;
+}
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+
+#surprise{
+    display:none;
+    text-align:center;
+    color:white;
+}
+
+#surprise h1{
+    font-size:55px;
+    animation:zoom 1.5s infinite alternate;
+}
+@keyframes zoom{
+    from{transform:scale(1);}
+    to{transform:scale(1.15);}
+}
+
+.heart{
+    position:absolute;
+    color:red;
+    animation:float 6s linear infinite;
+}
+@keyframes float{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-120px);}
+}
+
+.balloon{
+    position:absolute;
+    font-size:40px;
+    animation:up 8s linear infinite;
+}
+@keyframes up{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-150px);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="gift">
+    <div id="box">🎁</div>
+    <h1>Tap the Gift 🎁</h1>
+</div>
+
+<div id="surprise">
+    <h1>❤️ HAPPY BIRTHDAY MUDDU ❤️</h1>
+    <br>
+    <h2>🎂 Dear Birthday Star Gurunath Hanagi 🎂</h2>
+    <br>
+    <h3>
+        May your life always be filled with<br>
+        ❤️ Love ❤️ Happiness ❤️ Success ❤️
+    </h3>
+    <br>
+    <h2>🎉 Have an Amazing Day! 🎉</h2>
+    <h2>🎉Y0u will achieve everything! 🎉</h2>
+
+   
+</div>
+
+<script>
+
+document.getElementById("gift").onclick=function(){
+    document.getElementById("gift").style.display="none";
+    document.getElementById("surprise").style.display="block";
+
+    setInterval(function(){
+        let h=document.createElement("div");
+        h.className="heart";
+        h.innerHTML="❤️";
+        h.style.left=Math.random()*100+"vw";
+        h.style.fontSize=(20+Math.random()*40)+"px";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),6000);
+    },200);
+
+    setInterval(function(){
+        let b=document.createElement("div");
+        b.className="balloon";
+        b.innerHTML="🎈";
+        b.style.left=Math.random()*100+"vw";
+        document.body.appendChild(b);
+        setTimeout(()=>b.remove(),8000);
+    },500);
+
+    alert("🎉 Surprise! Happy Birthday! ❤️");
+};
+
+</script>
+
+</body>
+</html>
